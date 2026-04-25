@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himaniya Enterprise – Chips & Juices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Righteous&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- ===== CURSOR ===== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">🌿</span>
+    <div>
+      <span class="logo-name">Himaniya</span>
+      <span class="logo-tag">Enterprise</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#flavours">Flavours</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="admin/index.html" class="admin-btn">Admin ⚙</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- 3D Floating Elements -->
+  <div class="float-scene" id="floatScene">
+    <!-- Chips packets dropping from top -->
+    <div class="chip-packet cp1" data-speed="0.3">🥔</div>
+    <div class="chip-packet cp2" data-speed="0.5">🌽</div>
+    <div class="chip-packet cp3" data-speed="0.2">🫙</div>
+    <!-- Juice pouring drops -->
+    <div class="juice-drop jd1" data-speed="0.4">🧃</div>
+    <div class="juice-drop jd2" data-speed="0.6">🍊</div>
+    <div class="juice-drop jd3" data-speed="0.35">🍎</div>
+    <!-- Decorative splashes -->
+    <div class="splash sp1"></div>
+    <div class="splash sp2"></div>
+    <div class="splash sp3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Premium Quality Since 2010
+    </div>
+    <h1 class="hero-title" id="heroTitle">
+      <span class="line">Taste That</span>
+      <span class="line accent-line">Tells a</span>
+      <span class="line">Story</span>
+    </h1>
+    <p class="hero-sub">India's finest chips & natural fruit juices — crafted with love, served with crunch.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#about" class="btn-ghost">Our Story →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="50">0</span><span>+</span><p>Flavours</p></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num" data-target="25">0</span><span>+</span><p>States</p></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num" data-target="10">0</span><span>M+</span><p>Happy Customers</p></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="product-showcase">
+      <div class="showcase-ring ring1"></div>
+      <div class="showcase-ring ring2"></div>
+      <div class="showcase-ring ring3"></div>
+      <div class="showcase-center">
+        <div class="showcase-emoji" id="showcaseEmoji">🥔</div>
+        <div class="showcase-label">Classic Salted</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ===== PARALLAX CHIPS DROP SECTION ===== -->
+<section class="parallax-drop-section" id="parallaxDrop">
+  <div class="drop-canvas" id="dropCanvas">
+    <!-- JS will populate dropping chips + juice drops here -->
+  </div>
+  <div class="parallax-text-center">
+    <h2>Made Fresh. <span class="accent">Packed Right.</span></h2>
+    <p>From farm to packet — every crunch is a promise of freshness.</p>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>🥔 Potato Chips</span>
+    <span>🌽 Corn Snacks</span>
+    <span>🍊 Orange Juice</span>
+    <span>🍎 Apple Juice</span>
+    <span>🫙 Namkeen</span>
+    <span>🥭 Mango Drink</span>
+    <span>🌶 Spicy Mix</span>
+    <span>🍋 Lemon Soda</span>
+    <span>🥔 Potato Chips</span>
+    <span>🌽 Corn Snacks</span>
+    <span>🍊 Orange Juice</span>
+    <span>🍎 Apple Juice</span>
+    <span>🫙 Namkeen</span>
+    <span>🥭 Mango Drink</span>
+    <span>🌶 Spicy Mix</span>
+    <span>🍋 Lemon Soda</span>
+  </div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <span class="section-tag">Our Range</span>
+    <h2 class="section-title">Products We <span class="accent">Love</span></h2>
+    <p class="section-sub">Every bite, every sip — crafted to make you smile.</p>
+  </div>
+
+  <div class="product-filter">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="chips">Chips</button>
+    <button class="filter-btn" data-filter="juice">Juices</button>
+    <button class="filter-btn" data-filter="namkeen">Namkeen</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Chips -->
+    <div class="product-card" data-category="chips" data-reveal>
+      <div class="card-glow"></div>
+      <div class="card-emoji">🥔</div>
+      <div class="card-badge">Bestseller</div>
+      <h3>Classic Salted</h3>
+      <p>Crispy potato chips with the perfect pinch of sea salt. Light, airy, irresistible.</p>
+      <div class="card-meta">
+        <span class="card-tag">Chips</span>
+        <span class="card-weight">50g • 100g • 200g</span>
+      </div>
+    </div>
+    <div class="product-card" data-category="chips" data-reveal>
+      <div class="card-glow"></div>
+      <div class="card-emoji">🌶</div>
+      <div class="card-badge new">New</div>
+      <h3>Fiery Masala</h3>
+      <p>Bold Indian masala spices meet the crunch of premium potatoes. A desi classic.</p>
+      <div class="card-meta">
+        <span class="card-tag">Chips</span>
+        <span class="card-weight">50g • 100g</span>
+      </div>
+    </div>
+    <div class="product-card" data-category="chips" data-reveal>
+      <div class="card-glow"></div>
+      <div class="card-emoji">🌽</div>
+      <h3>Corn Crunch</h3>
+      <p>Golden corn puffs in tangy tomato — the snack kids and adults both crave.</p>
+      <div class="card-meta">
+        <span class="card-tag">Chips</span>
+        <span class="card-weight">40g • 80g</span>
+      </div>
+    </div>
+    <!-- Juices -->
+    <div class="product-card" data-category="juice" data-reveal>
+      <div class="card-glow juice-glow"></div>
+      <div class="card-emoji">🍊</div>
+      <div class="card-badge">Popular</div>
+      <h3>Orange Burst</h3>
+      <p>Real squeezed oranges, no added preservatives. Sunshine in a pack.</p>
+      <div class="card-meta">
+        <span class="card-tag juice-tag">Juice</span>
+        <span class="card-weight">200ml • 500ml • 1L</span>
+      </div>
+    </div>
+    <div class="product-card" data-category="juice" data-reveal>
+      <div class="card-glow juice-glow"></div>
+      <div class="card-emoji">🥭</div>
+      <div class="card-badge new">New</div>
+      <h3>Mango Delight</h3>
+      <p>Alphonso mango pulp, perfectly sweetened. Summer in every sip.</p>
+      <div class="card-meta">
+        <span class="card-tag juice-tag">Juice</span>
+        <span class="card-weight">200ml • 1L</span>
+      </div>
+    </div>
+    <div class="product-card" data-category="juice" data-reveal>
+      <div class="card-glow juice-glow"></div>
+      <div class="card-emoji">🍎</div>
+      <h3>Apple Fresh</h3>
+      <p>Himalayan apple goodness — cold pressed, no concentrates, zero guilt.</p>
+      <div class="card-meta">
+        <span class="card-tag juice-tag">Juice</span>
+        <span class="card-weight">200ml • 500ml</span>
+      </div>
+    </div>
+    <!-- Namkeen -->
+    <div class="product-card" data-category="namkeen" data-reveal>
+      <div class="card-glow namkeen-glow"></div>
+      <div class="card-emoji">🫙</div>
+      <div class="card-badge">Family Pack</div>
+      <h3>Mix Namkeen</h3>
+      <p>Dal moth, sev, peanuts — the traditional chai-time mix, perfected.</p>
+      <div class="card-meta">
+        <span class="card-tag namkeen-tag">Namkeen</span>
+        <span class="card-weight">250g • 500g • 1kg</span>
+      </div>
+    </div>
+    <div class="product-card" data-category="namkeen" data-reveal>
+      <div class="card-glow namkeen-glow"></div>
+      <div class="card-emoji">🥜</div>
+      <h3>Punjabi Sev</h3>
+      <p>Thick, crunchy sev with a spicy garlic twist. Addictive from the first bite.</p>
+      <div class="card-meta">
+        <span class="card-tag namkeen-tag">Namkeen</span>
+        <span class="card-weight">200g • 500g</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JUICE POUR PARALLAX ===== -->
+<section class="juice-pour-section" id="juicePour">
+  <div class="pour-bg"></div>
+  <div class="pour-drops" id="pourDrops"></div>
+  <div class="pour-content">
+    <div class="pour-left">
+      <span class="section-tag light-tag">100% Natural</span>
+      <h2>Pure Fruit.<br><span class="accent-light">Zero Compromise.</span></h2>
+      <p>Our juices are cold-pressed within hours of harvest. No artificial flavours. No added sugar. Just the real thing — bottled at its freshest.</p>
+      <ul class="benefit-list">
+        <li><span class="check">✓</span> No preservatives</li>
+        <li><span class="check">✓</span> Cold pressed process</li>
+        <li><span class="check">✓</span> BIS & FSSAI certified</li>
+        <li><span class="check">✓</span> Recyclable packaging</li>
+      </ul>
+    </div>
+    <div class="pour-right">
+      <div class="pour-visual">
+        <div class="big-emoji-juice" id="juiceAnim">🍊</div>
+        <div class="pour-stream" id="pourStream"></div>
+        <div class="splash-pool"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLAVOURS ===== -->
+<section class="flavours-section" id="flavours">
+  <div class="section-header">
+    <span class="section-tag">Taste Map</span>
+    <h2 class="section-title">Pick Your <span class="accent">Flavour</span></h2>
+  </div>
+  <div class="flavour-wheel" id="flavourWheel">
+    <div class="wheel-center">🌟<br><small>Himaniya</small></div>
+    <div class="flavour-spoke" style="--angle:0deg; --color:#FF6B6B">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Classic<br>Salted</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:45deg; --color:#FF9F43">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Masala<br>Magic</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:90deg; --color:#F9CA24">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Cheese<br>Burst</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:135deg; --color:#6AB04C">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Green<br>Chutney</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:180deg; --color:#22A6B3">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Mint<br>Fresh</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:225deg; --color:#BE2EDD">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Purple<br>Berry</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:270deg; --color:#F0932B">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Mango<br>Blast</div>
+    </div>
+    <div class="flavour-spoke" style="--angle:315deg; --color:#EB4D4B">
+      <div class="spoke-dot"></div>
+      <div class="spoke-label">Tomato<br>Tango</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section" id="about">
+  <div class="about-left" data-reveal>
+    <div class="about-image-stack">
+      <div class="about-img-bg"></div>
+      <div class="about-img-card">
+        <div class="about-big-emoji">🏭</div>
+        <div class="about-card-text">
+          <strong>Our Factory</strong>
+          <small>Ahmedabad, Gujarat</small>
+        </div>
+      </div>
+      <div class="about-floating-chip">🥔</div>
+      <div class="about-floating-juice">🍊</div>
+    </div>
+  </div>
+  <div class="about-right" data-reveal>
+    <span class="section-tag">Our Story</span>
+    <h2>Born in Gujarat.<br><span class="accent">Loved Across India.</span></h2>
+    <p class="about-para">Himaniya Enterprise started in a small kitchen in Ahmedabad with one mission — bring the flavour of home to every household. Today, we supply to 25+ states with over 50 product variants across chips, juices, and namkeen.</p>
+    <p class="about-para">We believe snacking should never compromise on quality. Every batch is tested, every recipe perfected, every packet sealed with pride.</p>
+    <div class="about-timeline">
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div><strong>2010</strong> — Founded in Ahmedabad</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div><strong>2015</strong> — Launched Juice line</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div><strong>2020</strong> — Expanded to 25 states</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-dot"></div>
+        <div><strong>2024</strong> — 10 Million+ customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header">
+    <span class="section-tag">Customer Love</span>
+    <h2 class="section-title">What People <span class="accent">Say</span></h2>
+  </div>
+  <div class="testimonials-track" id="testTrack">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p>"Himaniya chips are our family's go-to snack. The masala flavour is just 🔥 — perfectly spiced and super crunchy!"</p>
+      <div class="test-author"><div class="test-avatar">P</div><div><strong>Priya Shah</strong><small>Mumbai</small></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p>"The orange juice is actually real — not that artificial stuff. My kids drink it every morning. Absolutely fresh tasting!"</p>
+      <div class="test-author"><div class="test-avatar">R</div><div><strong>Rajan Mehta</strong><small>Surat</small></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★☆</div>
+      <p>"Mix Namkeen with chai on a rainy day — pure bliss. Been ordering bulk packs for my store for 3 years now."</p>
+      <div class="test-author"><div class="test-avatar">A</div><div><strong>Anjali Verma</strong><small>Ahmedabad</small></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p>"Mango Delight is unbeatable — tastes like real Alphonso, not some fake pulp. My entire office loves it!"</p>
+      <div class="test-author"><div class="test-avatar">K</div><div><strong>Kiran Patel</strong><small>Vadodara</small></div></div>
+    </div>
+  </div>
+  <div class="test-dots" id="testDots"></div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner">
+  <div class="cta-orbs">
+    <div class="cta-orb co1"></div>
+    <div class="cta-orb co2"></div>
+  </div>
+  <div class="cta-content">
+    <h2>Want to Stock Himaniya?</h2>
+    <p>We welcome distributors, retailers, and bulk buyers across India.</p>
+    <a href="#contact" class="btn-primary">Become a Partner</a>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <span class="section-tag">Reach Us</span>
+    <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <strong>Address</strong>
+          <p id="infoAddress">Himaniya Enterprise, GIDC Estate, Ahmedabad – 382430, Gujarat, India</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <p id="infoPhone">+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">✉</div>
+        <div>
+          <strong>Email</strong>
+          <p id="infoEmail">info@himaniyaenterprise.com</p>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn">Instagram</a>
+        <a href="#" class="social-btn">Facebook</a>
+        <a href="#" class="social-btn">WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your Message..." rows="5" required></textarea>
+        <button type="submit" class="btn-primary">Send Message 🚀</button>
+        <div class="form-success" id="formSuccess">✅ Message sent! We'll reply within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-name">Himaniya Enterprise</span>
+      <p>Taste that tells a story. Snacks & juices crafted with love in Gujarat.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#products">Chips</a>
+        <a href="#products">Juices</a>
+        <a href="#products">Namkeen</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="admin/index.html">Admin</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">FSSAI Info</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Himaniya Enterprise. All rights reserved. Made with ❤️ in Gujarat.</p>
+    <p>FSSAI Lic. No: 10024022000000 | GST: 24XXXXX1234X1Z5</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

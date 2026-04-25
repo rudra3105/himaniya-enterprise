@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Himaniya Enterprise</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span>🌿</span>
+    <div>
+      <span class="sb-name">Himaniya</span>
+      <span class="sb-tag">Admin Panel</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <span class="nav-icon">📊</span> Dashboard
+    </a>
+    <a href="#" class="nav-item" data-section="products">
+      <span class="nav-icon">🥔</span> Products
+    </a>
+    <a href="#" class="nav-item" data-section="contact">
+      <span class="nav-icon">📞</span> Contact Info
+    </a>
+    <a href="#" class="nav-item" data-section="hero">
+      <span class="nav-icon">🎨</span> Hero Section
+    </a>
+    <a href="#" class="nav-item" data-section="testimonials">
+      <span class="nav-icon">💬</span> Testimonials
+    </a>
+    <a href="#" class="nav-item" data-section="about">
+      <span class="nav-icon">🏭</span> About
+    </a>
+    <div class="sidebar-divider"></div>
+    <a href="../index.html" class="nav-item">
+      <span class="nav-icon">🌐</span> View Website
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar">H</div>
+    <div>
+      <strong>Admin</strong>
+      <small>Himaniya Enterprise</small>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="admin-main" id="adminMain">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="breadcrumb">
+        <span id="breadcrumbText">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="save-indicator" id="saveIndicator">✓ All changes saved</span>
+      <button class="btn-save" id="globalSave">💾 Save All</button>
+    </div>
+  </header>
+
+  <!-- ===== SECTIONS ===== -->
+
+  <!-- DASHBOARD -->
+  <section class="admin-section active" id="section-dashboard">
+    <h1 class="page-title">Welcome back, Admin 👋</h1>
+    <div class="stats-grid">
+      <div class="stat-card orange">
+        <div class="sc-icon">🥔</div>
+        <div class="sc-num" id="dashProductCount">8</div>
+        <div class="sc-label">Total Products</div>
+      </div>
+      <div class="stat-card green">
+        <div class="sc-icon">😊</div>
+        <div class="sc-num">10M+</div>
+        <div class="sc-label">Happy Customers</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="sc-icon">🌍</div>
+        <div class="sc-num">25+</div>
+        <div class="sc-label">States Covered</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="sc-icon">🏅</div>
+        <div class="sc-num">50+</div>
+        <div class="sc-label">Flavours</div>
+      </div>
+    </div>
+    <div class="quick-actions">
+      <h2>Quick Actions</h2>
+      <div class="qa-grid">
+        <button class="qa-btn" onclick="goSection('products')">➕ Add New Product</button>
+        <button class="qa-btn" onclick="goSection('contact')">📞 Update Contact Info</button>
+        <button class="qa-btn" onclick="goSection('hero')">✏️ Edit Hero Text</button>
+        <button class="qa-btn" onclick="goSection('testimonials')">💬 Manage Reviews</button>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>💡 How to use this Admin Panel:</strong>
+      <p>Click any section in the left sidebar to manage that part of the website. All changes are saved locally and applied instantly when you click "Save All". No coding required!</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="admin-section" id="section-products">
+    <h1 class="page-title">Products Management 🥔</h1>
+    <div class="section-toolbar">
+      <button class="btn-add" id="addProductBtn">+ Add New Product</button>
+      <input class="search-input" type="text" placeholder="Search products..." id="productSearch" />
+    </div>
+    <div class="products-admin-grid" id="productsAdminGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Product Form Modal -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add Product</h2>
+          <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Product Emoji</label>
+            <input type="text" id="pEmoji" placeholder="🥔" maxlength="4" />
+          </div>
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="pName" placeholder="Classic Salted Chips" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pCategory">
+              <option value="chips">Chips</option>
+              <option value="juice">Juice</option>
+              <option value="namkeen">Namkeen</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="pDesc" rows="3" placeholder="Product description..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Available Weights/Sizes</label>
+            <input type="text" id="pWeight" placeholder="50g • 100g • 200g" />
+          </div>
+          <div class="form-group">
+            <label>Badge (optional)</label>
+            <input type="text" id="pBadge" placeholder="Bestseller / New / Popular" />
+          </div>
+          <div class="form-group">
+            <label>Badge Type</label>
+            <select id="pBadgeType">
+              <option value="">Default (Orange)</option>
+              <option value="new">New (Green)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="modalCancel">Cancel</button>
+          <button class="btn-save-modal" id="modalSave">Save Product</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT INFO -->
+  <section class="admin-section" id="section-contact">
+    <h1 class="page-title">Contact Information 📞</h1>
+    <div class="form-card">
+      <div class="form-group">
+        <label>Company Address</label>
+        <textarea id="contactAddress" rows="3">Himaniya Enterprise, GIDC Estate, Ahmedabad – 382430, Gujarat, India</textarea>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" id="contactPhone" value="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="contactEmail" value="info@himaniyaenterprise.com" />
+      </div>
+      <div class="form-group">
+        <label>Instagram URL</label>
+        <input type="url" id="contactInstagram" placeholder="https://instagram.com/..." />
+      </div>
+      <div class="form-group">
+        <label>Facebook URL</label>
+        <input type="url" id="contactFacebook" placeholder="https://facebook.com/..." />
+      </div>
+      <div class="form-group">
+        <label>WhatsApp Number</label>
+        <input type="text" id="contactWhatsapp" placeholder="+91 98765 43210" />
+      </div>
+      <button class="btn-save-section" onclick="saveContact()">💾 Save Contact Info</button>
+      <div class="save-msg" id="contactSaved"></div>
+    </div>
+  </section>
+
+  <!-- HERO SECTION -->
+  <section class="admin-section" id="section-hero">
+    <h1 class="page-title">Hero Section 🎨</h1>
+    <div class="form-card">
+      <div class="form-group">
+        <label>Hero Badge Text</label>
+        <input type="text" id="heroBadge" value="Premium Quality Since 2010" />
+      </div>
+      <div class="form-group">
+        <label>Hero Title Line 1</label>
+        <input type="text" id="heroLine1" value="Taste That" />
+      </div>
+      <div class="form-group">
+        <label>Hero Title Line 2 (Accent/Orange)</label>
+        <input type="text" id="heroLine2" value="Tells a" />
+      </div>
+      <div class="form-group">
+        <label>Hero Title Line 3</label>
+        <input type="text" id="heroLine3" value="Story" />
+      </div>
+      <div class="form-group">
+        <label>Hero Subtitle</label>
+        <textarea id="heroSub" rows="2">India's finest chips & natural fruit juices — crafted with love, served with crunch.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Stat 1 Label</label>
+        <input type="text" id="stat1Label" value="Flavours" />
+      </div>
+      <div class="form-group">
+        <label>Stat 2 Label</label>
+        <input type="text" id="stat2Label" value="States" />
+      </div>
+      <div class="form-group">
+        <label>Stat 3 Label</label>
+        <input type="text" id="stat3Label" value="Happy Customers" />
+      </div>
+      <button class="btn-save-section" onclick="saveHero()">💾 Save Hero Section</button>
+      <div class="save-msg" id="heroSaved"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="admin-section" id="section-testimonials">
+    <h1 class="page-title">Testimonials 💬</h1>
+    <div class="section-toolbar">
+      <button class="btn-add" id="addTestBtn">+ Add Review</button>
+    </div>
+    <div id="testimonialsAdminList"></div>
+
+    <!-- Testimonial Form -->
+    <div class="modal-overlay" id="testModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="testModalTitle">Add Review</h2>
+          <button class="modal-close" id="testModalClose">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" id="tName" placeholder="Priya Shah" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" id="tCity" placeholder="Mumbai" />
+          </div>
+          <div class="form-group">
+            <label>Review Text</label>
+            <textarea id="tText" rows="4" placeholder="Customer review..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <input type="number" id="tRating" min="1" max="5" value="5" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="testModalCancel">Cancel</button>
+          <button class="btn-save-modal" id="testModalSave">Save Review</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="admin-section" id="section-about">
+    <h1 class="page-title">About Section 🏭</h1>
+    <div class="form-card">
+      <div class="form-group">
+        <label>About Title</label>
+        <input type="text" id="aboutTitle" value="Born in Gujarat. Loved Across India." />
+      </div>
+      <div class="form-group">
+        <label>About Paragraph 1</label>
+        <textarea id="aboutPara1" rows="4">Himaniya Enterprise started in a small kitchen in Ahmedabad with one mission — bring the flavour of home to every household. Today, we supply to 25+ states with over 50 product variants across chips, juices, and namkeen.</textarea>
+      </div>
+      <div class="form-group">
+        <label>About Paragraph 2</label>
+        <textarea id="aboutPara2" rows="4">We believe snacking should never compromise on quality. Every batch is tested, every recipe perfected, every packet sealed with pride.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Timeline (one entry per line, format: YEAR — Description)</label>
+        <textarea id="aboutTimeline" rows="6">2010 — Founded in Ahmedabad
+2015 — Launched Juice line
+2020 — Expanded to 25 states
+2024 — 10 Million+ customers</textarea>
+      </div>
+      <button class="btn-save-section" onclick="saveAbout()">💾 Save About Section</button>
+      <div class="save-msg" id="aboutSaved"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
